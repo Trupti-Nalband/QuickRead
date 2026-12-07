@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary Result</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+          font-family: 'Poppins', sans-serif;
+          margin: 0;
+          padding: 0;
+          background: #f8f9fa;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+        }
+
+        .summary-container {
+          max-width: 900px;
+          width: 90%;
+          background: white;
+          padding: 30px;
+          border-radius: 12px;
+          box-shadow: 0 4px 12px rgba(45, 6, 54, 0.1);
+          text-align: center;
+        }
+
+        .summary-header h1 {
+          font-size: 28px;
+          font-weight: 600;
+          color: #007bff;
+          margin-bottom: 20px;
+        }
+
+        .summary-content {
+          display: flex;
+          justify-content: space-between;
+          gap: 20px;
+        }
+
+        .summary-box {
+          flex: 1;
+          background: #f9f9f9;
+          padding: 20px;
+          border-radius: 8px;
+          border: 1px solid #ddd;
+          box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.05);
+          text-align: left;
+        }
+
+        .summary-box h3 {
+          font-size: 20px;
+          color:rgb(6, 6, 6);
+          margin-bottom: 10px;
+        }
+
+        .summary-box p {
+          font-size: 16px;
+          color: #555;
+          line-height: 1.6;
+          max-height: 300px;
+          overflow-y: auto;
+          padding-right: 10px;
+        }
+
+        /* Custom Scrollbar */
+        .summary-box p::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        .summary-box p::-webkit-scrollbar-thumb {
+          background: #ccc;
+          border-radius: 10px;
+        }
+
+        /* Centered & Modern Button Styling */
+        .summary-actions {
+          margin-top: 30px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 20px;
+        }
+
+        .summary-actions .btn {
+          min-width: 170px; /* Equal width */
+          height: 50px; /* Equal height */
+          font-size: 17px;
+          border-radius: 10px; /* Rounded buttons */
+          text-align: center;
+          text-decoration: none;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease-in-out;
+          border: none;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15); /* Soft shadow */
+          letter-spacing: 0.5px;
+        }
+
+        /* Back Button - Red Gradient */
+        .summary-actions .btn-danger {
+          background: linear-gradient(135deg, #ff416c, #ff4b2b);
+          color: white;
+        }
+
+        .summary-actions .btn-danger:hover {
+          transform: translateY(-3px); /* Lift effect */
+          background: linear-gradient(135deg, #ff4b2b, #ff416c);
+          box-shadow: 0px 6px 12px rgba(255, 75, 43, 0.3);
+        }
+
+        /* Download Button - Blue Gradient */
+        .summary-actions .btn-success {
+          background: linear-gradient(135deg, #1e90ff, #007bff);
+          color: white;
+        }
+
+        .summary-actions .btn-success:hover {
+          transform: translateY(-3px);
+          background: linear-gradient(135deg, #007bff, #1e90ff);
+          box-shadow: 0px 6px 12px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .summary-content {
+            flex-direction: column;
+          }
+
+          .summary-actions {
+            flex-direction: column;
+          }
+
+          .summary-actions .btn {
+            width: 100%; /* Full width on mobile */
+          }
+        }
+    </style>
+</head>
+<body>
+    <div class="summary-container">
+        <div class="summary-header">
+            <h1>Summary Result</h1>
+        </div>
+
+        <div class="summary-content">
+            <div class="summary-box">
+                <h3>Original Text (<span th:text="${len_orig_text}">0</span> words)</h3>
+                <p th:text="${original_text}"></p>
+            </div>
+            <div class="summary-box summary-box2">
+                <h3>Summarized Text (<span th:text="${len_summary}">0</span> words)</h3>
+                <p id="temp" th:text="${summary}"></p>
+            </div>
+        </div>
+
+        <div class="summary-actions">
+          <button onclick="goToDashboard()" class="btn btn-danger">Back</button>
+          <button class="btn btn-success" onclick="downloadSummary()">Download Summary</button>
+        </div>
+    </div>
+
+    <script th:src="@{/script.js}"></script>
+
+</body>
+</html>

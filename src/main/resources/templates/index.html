@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>summary generator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" th:href="@{/styles.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <!-- Landing Page -->
+  <div id="landing-page" class="page">
+    <header>
+      <div class="logo">
+        <span style="font-weight: bold; font-size: 24px;">ℚ𝕦𝕚𝕔𝕜ℝ𝕖𝕒𝕕</span>
+      </div>
+       <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Tools</a>
+        <a href="#">About Us</a>
+      </nav>
+      <div class="nav-btn">
+        <button class=" multicolor-btn" onclick="showLogin()">Login</button>
+      </div>
+    </header>
+    <main class="landing-main"> 
+     
+      <section class="intro">
+        <h2>QuickRead: Empowering Smart AI Tools</h2>
+        <p>QuickRead delivers a comprehensive suite of summarization solutions aimed at enhancing comprehension of detailed or lengthy documents. It assists users in managing information overload by allowing them to prioritize key insights with speed and clarity.</p>
+        <button class=" multicolor-btn" onclick="showLogin()">Explore</button>
+      </section>
+      <div class="intro-image">
+        <img th:src="@{/images/ai_head.png}" alt="AI Head">
+
+      </div>
+    </main>
+    <footer class="custom-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <h2>QuickRead</h2>
+          <p>Smart summaries, simplified.</p>
+        </div>
+        <div class="footer-links">
+          <a onclick="goToHome()">Home</a>
+          <a href="/about">About</a>
+          <a onclick="goToDashboard()">Dashboard</a>
+          <a href="/privacy">Privacy Policy</a>
+
+        </div>
+        <div class="footer-social">
+          <a href="#">GitHub</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 QuickRead. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Login Page -->
+  <div id="login-page" class="page hidden">
+    <div class="login-container">
+      <h2>Sign in to your account</h2>
+      <input type="text" placeholder="Email" id="loginEmail"/>
+      <input type="password" placeholder="Password" id="loginPass"/>
+      <button onclick="handleLogin()">Sign In</button>
+      <p>Don't have an account? <a href="#" onclick="showRegister()">Create one</a></p>
+    </div>
+  </div>
+
+  <!-- Registration Page -->
+  <div id="register-page" class="page hidden">
+    <div class="login-container">
+      <h2>Create an account</h2>
+      <input type="text" placeholder="Full Name" id="regName"/>
+      <input type="email" placeholder="Email" id="regEmail"/>
+      <input type="password" placeholder="Password" id="regPass"/>
+      <button onclick="handleRegister()">Create Account</button>
+      <p>Already have an account? <a href="#" onclick="showLogin()">Sign In</a></p>
+      <div id="error-msg" class="error hidden">Please fill all fields correctly.</div>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div id="dashboard-page" class="page hidden">
+      
+    <header>
+      <span style="font-weight: bold; font-size: 24px;">🧠 ℚ𝕦𝕚𝕔𝕜ℝ𝕖𝕒𝕕</span>
+  
+       <nav class="nav-links">
+        <a href="#" onclick="goHome()">Home</a>
+        <a href="#">Tools</a>
+        <a href="#">About Us</a>
+       </nav>
+       <div class="nav-btn">
+        <span id="user-info"></span>
+        <button class="multicolor-btn" onclick="logout()">Logout</button>
+       </div>
+    </header>
+    
+    <div class="dashboard-body">
+      <aside>
+        <ul>
+          <li><a href="#" class="sidebar-link" onclick="showSection('text-summary')">Text Summarizer</a></li>
+          <li><a href="#" class="sidebar-link" onclick="showSection('pdf-summary')">PDF Summarizer</a></li>
+        </ul>
+      </aside>
+      
+      <main>
+        <div class="container">
+          
+          <div id="text-summary" class="dashboard-card dashboard-section">
+            <div class="jumbotron jumbotron-fluid text-center">
+              <h1 class="display-4"><b>Text Summarization</b></h1>
+              <p class="lead">Retrieve the best summary for your text</p>
+            </div>
+            <form action="/analyze" method="POST">
+              <div class="form-group">
+                <textarea name="rawtext" class="form-control" rows="5" placeholder="Enter your text here..."></textarea>
+              </div>
+              <button class="btn btn-primary multicolor-btn" type="submit">Summarize</button>
+            </form>
+          </div>
+      
+          <div id="pdf-summary" class="dashboard-card dashboard-section hidden">
+            <div class="jumbotron jumbotron-fluid text-center">
+              <h1 class="display-4"><b>PDF Summarization</b></h1>
+              <p class="lead">Retrieve the best summary for your PDF</p>
+            </div>
+            <form action="/analyze_pdf" method="POST" enctype="multipart/form-data">
+              <div class="form-group">
+                <input type="file" name="pdf_file" class="form-control-file" accept=".pdf" required />
+             </div>
+              <button class="btn btn-primary  multicolor-btn" type="submit">Summarize</button>
+            </form>
+          </div>
+        
+        </div>
+      </main>
+   
+      
+   
+    </div>
+  <script th:src="@{/script.js}"></script>
+  <script>
+    window.onload = function() {
+        if (localStorage.getItem("showDashboard") === "true") {
+            showDashboard(); // your custom function to show dashboard
+            localStorage.removeItem("showDashboard");
+        }
+    }
+</script>
+</body>
+</html>
