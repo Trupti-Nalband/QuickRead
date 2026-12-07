@@ -44,9 +44,9 @@
           <p>Smart summaries, simplified.</p>
         </div>
         <div class="footer-links">
-          <a onclick="goToHome()">Home</a>
+          <a href="#" onclick="goHome(); return false;">Home</a>
           <a href="/about">About</a>
-          <a onclick="goToDashboard()">Dashboard</a>
+          <a href="#" onclick="goToDashboard(); return false;">Dashboard</a>
           <a href="/privacy">Privacy Policy</a>
 
         </div>
@@ -120,7 +120,15 @@
             </div>
             <form action="/analyze" method="POST">
               <div class="form-group">
-                <textarea name="rawtext" class="form-control" rows="5" placeholder="Enter your text here..."></textarea>
+                <textarea name="rawtext" class="form-control" rows="8" maxlength="300000" required placeholder="Paste or type at least a few sentences here..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="ratioText">Summary length</label>
+                <select name="ratio" id="ratioText" class="form-control">
+                  <option value="15">Very short (~15%)</option>
+                  <option value="30" selected>Balanced (~30%)</option>
+                  <option value="45">Detailed (~45%)</option>
+                </select>
               </div>
               <button class="btn btn-primary multicolor-btn" type="submit">Summarize</button>
             </form>
@@ -135,6 +143,14 @@
               <div class="form-group">
                 <input type="file" name="pdf_file" class="form-control-file" accept=".pdf" required />
              </div>
+              <div class="form-group">
+                <label for="ratioPdf">Summary length</label>
+                <select name="ratio" id="ratioPdf" class="form-control">
+                  <option value="15">Very short (~15%)</option>
+                  <option value="30" selected>Balanced (~30%)</option>
+                  <option value="45">Detailed (~45%)</option>
+                </select>
+              </div>
               <button class="btn btn-primary  multicolor-btn" type="submit">Summarize</button>
             </form>
           </div>
@@ -145,14 +161,7 @@
       
    
     </div>
+  </div>
   <script th:src="@{/script.js}"></script>
-  <script>
-    window.onload = function() {
-        if (localStorage.getItem("showDashboard") === "true") {
-            showDashboard(); // your custom function to show dashboard
-            localStorage.removeItem("showDashboard");
-        }
-    }
-</script>
 </body>
 </html>
